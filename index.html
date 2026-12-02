@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>nand</title>
+    <link rel="stylesheet" href="/static/estilo.css">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" crossorigin="anonymous"></script>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+
+    <form hx-post="/agregar" 
+          hx-target="#lista-tareas" 
+          hx-swap="beforeend" 
+          hx-on::after-request="this.reset()">
+        
+        <input type="text" name="tarea" placeholder="Escribe una tarea..." required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    <ul id="lista-tareas">
+        {{range .}}
+            {{template "tarea-item" .}}
+        {{end}}
+    </ul>
+</body>
+</html>
+
+{{define "tarea-item"}}
+<li>
+    <span>{{.Texto}}</span>
+    <button hx-delete="/eliminar?id={{.ID}}" 
+            hx-target="closest li" 
+            hx-swap="outerHTML">
+        Eliminar
+    </button>
+</li>
+{{end}}
