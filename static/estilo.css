@@ -1,0 +1,41 @@
+:root {
+    --fondo-principal:#091A23;
+    --fondo-secundario:#0D212C;
+    --fondo-terciario:#163341;
+    --texto-principal:#03FC00;
+    --texto-secundario: #DCFF1E;
+    --texto2:#FF4438;
+    --texto3:#7c44ed;
+    --texto4:yellow;
+    --texto5:#DCFF1E;
+    --textalt:black;
+    --caja:#27743b;
+    --hover:rgb(242, 247, 96);
+    --link:#483a37;
+    --kt:#f2e4c9;
+    --boton-orange:#351D22;
+}
+
+* {box-sizing: border-box;}
+body {
+    background-color: var(--fondo-principal);
+    color:var(--texto-principal);
+    font-family: Consolas, Menlo, Monaco, 'Courier New', monospace;
+    font-size: 12px;
+}
+li {
+  display: grid;
+  /* Columna 1: 300px fijos | Columna 2: 100px fijos */
+  grid-template-columns: 300px 100px;
+  gap: 12px;          /* Espacio entre el texto y el botón */
+  align-items: center; /* Centra ambos elementos verticalmente */
+}
+
+/* Opcional: evita que textos largos desborden la primera columna */
+li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li:hover {background-color: var(--hover);}
